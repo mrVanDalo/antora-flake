@@ -35,7 +35,7 @@
           # system.
 
           # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
-          packages.default = pkgs.hello;
+          packages.antora-mermaid-extension = pkgs.callPackage ./pkgs/antora-mermaid-extension.nix {};
         };
       flake = {
         # The usual flake attributes can be defined here, including system-
