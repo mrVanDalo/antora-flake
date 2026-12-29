@@ -1,0 +1,62 @@
+= PDF
+
+Exports the pages of a component as one PDF file.
+The navigation sets the order of the pages.
+
+== Enable
+
+[source,nix]
+.Playbook
+----
+antora.extensions = [ "${antoraPackages.antora-pdf-extension}" ];
+----
+
+The extension runs the command `asciidoctor-pdf`:
+
+[source,nix]
+.flake.nix
+----
+runtimeInputs = [
+  antoraPackages.antora
+  pkgs.asciidoctor-with-extensions
+];
+----
+
+== Use
+
+The export needs no changes to your pages.
+See the link:_exports/index.pdf[PDF file of this site].
+
+ifndef::assembler-backend-pdf[]
+++++
+<iframe src="_exports/index.pdf#page=2&navpanes=0&view=FitH" title="PDF file of this site" width="100%" height="600"></iframe>
+++++
+endif::[]
+
+== Configure
+
+To change the export, set the path of a configuration file:
+
+[source,nix]
+.Playbook
+----
+{
+  require = "${antoraPackages.antora-pdf-extension}";
+  config_file = "~+/docs/antora-assembler.yml";
+}
+----
+
+This example merges the sections of all pages into one outline:
+
+[source,yaml]
+.docs/antora-assembler.yml
+----
+assembly:
+  section_merge_strategy: fuse
+----
+
+== Notes
+
+* The extension needs Antora 3.2 or later.
+With an older version it creates no PDF file and reports no error.
+Use the package `antora` from this flake, because nixpkgs has version 3.1.

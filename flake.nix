@@ -14,6 +14,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./nix/checks.nix
+        ./nix/documentation.nix
         ./nix/formatter.nix
         ./nix/devshells.nix
         ./nix/packages.nix

@@ -1,0 +1,45 @@
+= Lunr
+
+Adds a full-text search that works without a server.
+The search field is in the navigation bar of this site.
+
+== Enable
+
+[source,nix]
+.Playbook
+----
+antora.extensions = [ "${antoraPackages.antora-lunr-extension}" ];
+----
+
+== Use
+
+The search needs no changes to your pages.
+Enter a word in the search field.
+The results appear below it.
+
+ifndef::assembler-backend-pdf[]
+This button enters a word for you:
+
+++++
+<p><button type="button" onclick="
+  event.stopPropagation();
+  const searchInput = document.getElementById('search-input');
+  searchInput.value = 'diagram';
+  searchInput.focus();
+  searchInput.dispatchEvent(new KeyboardEvent('keydown'));
+">Search for "diagram"</button></p>
+++++
+endif::[]
+
+== Languages
+
+The index is for English text by default.
+Set `languages` for other languages:
+
+[source,nix]
+----
+{
+  require = "${antoraPackages.antora-lunr-extension}";
+  languages = [ "en" "de" ];
+}
+----

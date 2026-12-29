@@ -40,7 +40,7 @@
                 ++ self'.packages.${name}.updateArguments
                 ++ [ name ]
               )
-            ) (lib.attrNames self'.packages);
+            ) (lib.attrNames (lib.filterAttrs (_: package: package ? updateArguments) self'.packages));
           }
         ];
 

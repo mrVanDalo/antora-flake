@@ -1,0 +1,7 @@
+* xref:getting-started.adoc[]
+* Extensions
+** xref:mermaid.adoc[]
+** xref:lunr.adoc[]
+** xref:tabs.adoc[]
+** xref:collector.adoc[]
+** xref:pdf.adoc[]

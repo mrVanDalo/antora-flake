@@ -1,0 +1,69 @@
+= Mermaid
+
+Renders https://mermaid.js.org[Mermaid] diagrams in the browser of the reader.
+
+== Enable
+
+[source,nix]
+.Playbook
+----
+antora.extensions = [ "${antoraPackages.antora-mermaid-extension}" ];
+----
+
+== Use
+
+[source,asciidoc]
+----
+[mermaid]
+....
+graph LR
+  source --> site
+....
+----
+
+Result:
+
+[mermaid]
+....
+graph LR
+  source --> site
+....
+
+Mermaid has many diagram types, for example sequence diagrams:
+
+[source,asciidoc]
+----
+[mermaid]
+....
+sequenceDiagram
+  Author->>GitHub: push
+  GitHub->>Nix: build the site
+  Nix-->>GitHub: HTML and PDF
+  GitHub-->>Reader: show the site
+....
+----
+
+Result:
+
+[mermaid]
+....
+sequenceDiagram
+  Author->>GitHub: push
+  GitHub->>Nix: build the site
+  Nix-->>GitHub: HTML and PDF
+  GitHub-->>Reader: show the site
+....
+
+== Notes
+
+* The browser loads the Mermaid library from `cdn.jsdelivr.net`.
+To use your own copy, set `mermaid_library_url`:
++
+[source,nix]
+----
+{
+  require = "${antoraPackages.antora-mermaid-extension}";
+  mermaid_library_url = "https://example.org/mermaid.esm.min.mjs";
+}
+----
+* A PDF file shows the source text of the diagram.

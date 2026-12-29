@@ -1,0 +1,84 @@
+= Getting started
+
+This page creates a small project without extensions.
+Each extension page shows what to add.
+
+== Create the files
+
+[source,nix]
+.flake.nix
+----
+{
+  inputs = {
+    antora-flake.url = "github:mrVanDalo/antora-flake";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
+  outputs =
+    inputs@{ flake-parts, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" "aarch64-linux" ];
+      perSystem =
+        { pkgs, inputs', ... }:
+        let
+          antoraPackages = inputs'.antora-flake.packages;
+          playbook = pkgs.writers.writeJSON "antora-playbook.json" {
+            site.title = "My Project";
+            content.sources = [
+              {
+                url = "~+"; # the directory in which you start the command
+                start_path = "docs";
+                branches = "HEAD";
+              }
+            ];
+            ui.bundle.url = "${pkgs.antora-ui-default}/ui-bundle.zip";
+          };
+        in
+        {
+          packages.documentation = pkgs.writeShellApplication {
+            name = "documentation";
+            runtimeInputs = [ antoraPackages.antora ];
+            text = ''
+              mkdir -p build
+              install -m 644 ${playbook} build/antora-playbook.json
+              antora --clean --to-dir "$PWD/build/site" build/antora-playbook.json
+            '';
+          };
+        };
+    };
+}
+----
+
+[source,yaml]
+.docs/antora.yml
+----
+name: ROOT
+title: My Project
+version: ~
+nav:
+  - modules/ROOT/nav.adoc
+----
+
+[source,asciidoc]
+.docs/modules/ROOT/nav.adoc
+----
+* xref:index.adoc[]
+----
+
+[source,asciidoc]
+.docs/modules/ROOT/pages/index.adoc
+----
+= My Project
+
+Hello.
+----
+
+== Build the site
+
+. Add `build/` to `.gitignore`.
+. Commit the files. Antora needs a Git repository with at least one commit.
+. Run `nix run .#documentation` in the root of the project.
+
+The site is in `build/site`.
+Each build deletes the previous content of this directory.
