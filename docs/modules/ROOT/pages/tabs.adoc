@@ -1,0 +1,68 @@
+= Tabs
+
+Shows variants of the same content as tabs.
+
+== Enable
+
+The tabs need a style sheet and a script in the user interface.
+
+[source,nix]
+.Playbook
+----
+asciidoc.extensions = [ "${antoraPackages.asciidoctor-tabs}" ];
+
+ui.supplemental_files =
+  let
+    assets = "${antoraPackages.asciidoctor-tabs}/lib/node_modules/@asciidoctor/tabs/dist";
+  in
+  [
+    {
+      path = "css/tabs.css";
+      contents = "${assets}/css/tabs.css";
+    }
+    {
+      path = "js/tabs.js";
+      contents = "${assets}/js/tabs.js";
+    }
+    {
+      path = "partials/head-meta.hbs";
+      contents = ''
+        <link rel="stylesheet" href="{{{uiRootPath}}}/css/tabs.css">
+        <script defer src="{{{uiRootPath}}}/js/tabs.js"></script>
+      '';
+    }
+  ];
+----
+
+== Use
+
+[source,asciidoc]
+----
+[tabs]
+====
+NixOS::
++
+Add the package to `environment.systemPackages`.
+
+Debian::
++
+Run `apt install my-project`.
+====
+----
+
+Result:
+
+[tabs]
+====
+NixOS::
++
+Add the package to `environment.systemPackages`.
+
+Debian::
++
+Run `apt install my-project`.
+====
+
+== Notes
+
+* A PDF file shows the tabs as a list.

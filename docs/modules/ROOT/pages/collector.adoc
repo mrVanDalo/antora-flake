@@ -1,0 +1,68 @@
+= Collector
+
+Runs a command before the build and imports the files that the command creates.
+You do not have to commit generated content.
+
+== Enable
+
+[source,nix]
+.Playbook
+----
+antora.extensions = [ "${antoraPackages.antora-collector-extension}" ];
+----
+
+[source,yaml]
+.docs/antora.yml
+----
+ext:
+  collector:
+    run:
+      command: bash docs/generate-content.sh
+    scan:
+      dir: build/generated
+----
+
+Both paths start at the root of the repository.
+
+== Use
+
+The command creates files in the directory layout of Antora.
+This script reads the package versions of this repository:
+
+[source,bash]
+.docs/generate-content.sh
+----
+#!/usr/bin/env bash
+set -euo pipefail
+
+partials=build/generated/modules/ROOT/partials
+mkdir -p "$partials"
+{
+  echo "|==="
+  echo "|Package |Version"
+  echo
+  for file in pkgs/*.nix; do
+    version="$(sed -n 's/^  version = "\(.*\)";$/\1/p' "$file")"
+    if [ -n "$version" ]; then
+      echo "|$(basename "$file" .nix) |$version"
+    fi
+  done
+  echo "|==="
+} > "$partials/versions.adoc"
+----
+
+A page includes the generated file:
+
+[source,asciidoc]
+----
+\include::partial$versions.adoc[]
+----
+
+Result:
+
+include::partial$versions.adoc[]
+
+== Notes
+
+* The command runs with your permissions.
+Only use content sources that you trust.

@@ -1,5 +1,5 @@
-name: extensions
-title: Extensions
+name: ROOT
+title: antora-flake
 version: ~
 
 nav:
@@ -8,6 +8,6 @@ nav:
 ext:
   collector:
     run:
-      command: node generate-page.js
+      command: bash docs/generate-content.sh
     scan:
       dir: build/generated

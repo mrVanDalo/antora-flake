@@ -1,0 +1,29 @@
+= antora-flake
+
+Nix packages for https://antora.org[Antora] and its extensions.
+This site is built with all of them.
+
+[cols="2,3"]
+|===
+|Package |Purpose
+
+|`antora`
+|Generates the documentation site
+
+|xref:mermaid.adoc[`antora-mermaid-extension`]
+|Renders Mermaid diagrams
+
+|xref:lunr.adoc[`antora-lunr-extension`]
+|Adds a full-text search
+
+|xref:tabs.adoc[`asciidoctor-tabs`]
+|Adds a tabs block
+
+|xref:collector.adoc[`antora-collector-extension`]
+|Imports generated files as content
+
+|xref:pdf.adoc[`antora-pdf-extension`]
+|Exports the site as PDF
+|===
+
+Start with xref:getting-started.adoc[].
