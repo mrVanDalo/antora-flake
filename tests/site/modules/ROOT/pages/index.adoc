@@ -1,0 +1,22 @@
+= Extensions
+
+== Mermaid
+
+[mermaid]
+....
+graph LR
+  source --> site
+....
+
+== Tabs
+
+[tabs]
+====
+First::
++
+First panel.
+
+Second::
++
+Second panel.
+====

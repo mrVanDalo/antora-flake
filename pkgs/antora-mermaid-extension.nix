@@ -1,50 +1,33 @@
 {
-  antora,
+  antoraEntryPointHook,
   buildNpmPackage,
   fetchFromGitHub,
   lib,
-  nix-update-script,
 }:
 buildNpmPackage rec {
   pname = "antora-mermaid-extension";
-  version = "0.0.8";
-
-  dontNpmBuild = true;
+  version = "0.0.13";
 
   src = fetchFromGitHub {
     owner = "snt";
-    repo = pname;
+    repo = "antora-mermaid-extension";
     tag = "v${version}";
-    hash = "sha256-mz6t07/D3oFPN11MptAXnetqGFmuxT0aTFW6d3DUlnQ=";
+    hash = "sha256-+dK89JPhpcOUxbfOQ6o1bN8qGINn1LhdeVCVdcOiCTo=";
   };
 
-  npmDepsHash = "sha256-Rj17mkpkpcrvaM1lltlD0YkebL9qat6U+vLupq/n0Oc=";
+  npmDepsHash = "sha256-7bpZyNFX5R7kGD5Fd4IsQy23coBtZYb3jE7V49vGj/M=";
+  dontNpmBuild = true;
 
-  # Prevent tests from failing because they are fetching data at runtime.
-  postPatch = ''
-    substituteInPlace package.json --replace '"_mocha"' '""'
-  '';
+  nativeBuildInputs = [ antoraEntryPointHook ];
+  antoraModuleName = "@sntke/antora-mermaid-extension";
 
-
-  passthru = {
-    tests.run = antora.tests.run.override {
-      #antora-lunr-extension-test = true;
-    };
-    updateScript = nix-update-script { };
-  };
+  passthru.updateArguments = [ ];
 
   meta = {
-    description = "Antora Mermaid Extension";
+    description = "Antora extension that renders Mermaid diagrams in the browser";
     homepage = "https://github.com/snt/antora-mermaid-extension";
-    license = lib.licenses.mpl20;
-
-    longDescription = ''
-      This Antora extension is intended to be passed to `antora`'s `--extension`
-      flag or injected into the [`antora.extensions`
-      key](https://docs.antora.org/antora/3.1/extend/enable-extension).
-    '';
-
-    maintainers = [ lib.maintainers.mrvandalo ];
+    license = lib.licenses.mit;
+    maintainers = [ lib.maintainers.mrVanDalo ];
     platforms = lib.platforms.all;
   };
 }

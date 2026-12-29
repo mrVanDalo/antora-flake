@@ -13,30 +13,15 @@
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
+        ./nix/checks.nix
         ./nix/formatter.nix
         ./nix/devshells.nix
+        ./nix/packages.nix
       ];
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
-      perSystem =
-        {
-          config,
-          self',
-          inputs',
-          pkgs,
-          system,
-          ...
-        }:
-        {
-          # Per-system attributes can be defined here. The self' and inputs'
-          # module parameters provide easy access to attributes of the same
-          # system.
-
-          # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
-          packages.antora-mermaid-extension = pkgs.callPackage ./pkgs/antora-mermaid-extension.nix {};
-        };
       flake = {
         # The usual flake attributes can be defined here, including system-
         # agnostic ones like nixosModule and system-enumerating ones, although
