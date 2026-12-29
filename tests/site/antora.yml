@@ -1,0 +1,13 @@
+name: extensions
+title: Extensions
+version: ~
+
+nav:
+  - modules/ROOT/nav.adoc
+
+ext:
+  collector:
+    run:
+      command: node generate-page.js
+    scan:
+      dir: build/generated

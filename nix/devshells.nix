@@ -6,6 +6,7 @@
   perSystem =
     {
       pkgs,
+      lib,
       self',
       system,
       ...
@@ -25,6 +26,21 @@
             help = "example command";
             name = "example";
             command = "echo 'this is an example command'";
+          }
+          {
+            help = "update the version and hashes of every package";
+            name = "update-packages";
+            command = lib.concatMapStringsSep "\n" (
+              name:
+              lib.escapeShellArgs (
+                [
+                  (lib.getExe pkgs.nix-update)
+                  "--flake"
+                ]
+                ++ self'.packages.${name}.updateArguments
+                ++ [ name ]
+              )
+            ) (lib.attrNames self'.packages);
           }
         ];
 
